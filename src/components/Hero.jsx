@@ -10,7 +10,7 @@ export default function Hero() {
 
       <div className="hero__content">
         <h1 id="hero-title" className="hero__title">
-          Mzansi after dark
+          Kasi after dark
         </h1>
         <p className="hero__lede">
           A guide to going out in South Africa: five cities, six sounds, and the hours between sunset and sunrise.
