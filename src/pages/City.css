@@ -1,0 +1,166 @@
+.city__hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(82vh, 52rem);
+}
+
+.city__light {
+  position: absolute;
+  inset: 0;
+}
+
+.city__hero::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0 0;
+  background: linear-gradient(180deg, rgba(23, 11, 31, 0), rgba(23, 11, 31, 0.75) 65%, var(--aubergine));
+  pointer-events: none;
+}
+
+.city__hero-text {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--header-height) + 2rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+}
+
+.city__name {
+  /* Sized so that "Johannesburg" fits on one line at 320px. */
+  font-size: clamp(2.6rem, 1rem + 8.5vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.city__tagline {
+  margin-top: 1rem;
+  color: var(--moon-dim);
+  font-size: var(--step-1);
+  font-weight: 300;
+}
+
+.city__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) var(--section-space);
+}
+
+.city__intro {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  max-width: var(--measure);
+  color: var(--moon-dim);
+  font-size: var(--step-1);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.city__lede {
+  color: var(--moon);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.city__facts {
+  align-self: start;
+  border-top: 1px solid var(--rule);
+}
+
+.city__fact {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.city__fact dt {
+  padding-top: 0.3rem;
+  color: var(--brass);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.city__districts {
+  padding: var(--section-space) var(--gutter);
+  background: var(--midnight);
+}
+
+.city__district-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.city__district {
+  padding: 1.75rem 0 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.city__district-name {
+  font-size: var(--step-2);
+}
+
+.city__district p {
+  max-width: 46ch;
+  margin-top: 0.6rem;
+  color: var(--moon-dim);
+  font-weight: 300;
+}
+
+.city__pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: var(--section-space) var(--gutter);
+}
+
+.city__next {
+  display: grid;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.city__next-label {
+  color: var(--brass);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+.city__next-name {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+.city__next:hover .city__next-name {
+  color: var(--brass);
+}
+
+@media (max-width: 900px) {
+  .city__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .city__district-list {
+    grid-template-columns: 1fr;
+  }
+
+  .city__fact {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
