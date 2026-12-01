@@ -50,6 +50,19 @@
   color: var(--ink-dim);
 }
 
+.site-footer__note .site-footer__credits {
+  margin-top: 1rem;
+  font-size: var(--step--1);
+}
+
+.site-footer__columns .site-footer__credits a {
+  display: inline;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
 .site-footer__legal {
   display: flex;
   flex-wrap: wrap;

@@ -38,6 +38,21 @@
   font-weight: 300;
 }
 
+.city__credit {
+  margin-top: 1.25rem;
+  color: var(--moon-dim);
+  font-size: var(--step--1);
+}
+
+.city__credit a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.city__credit a:hover {
+  color: var(--brass);
+}
+
 .city__body {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

@@ -1,5 +1,6 @@
 import { Link } from '../router.jsx';
 import { cities } from '../data/cities.js';
+import PhotoCredit from './PhotoCredit.jsx';
 import './Footer.css';
 
 const sections = [
@@ -8,6 +9,8 @@ const sections = [
   { to: '/#night', label: 'The night, hour by hour' },
   { to: '/#lexicon', label: 'Words for the night' },
 ];
+
+const credited = cities.filter((city) => city.image?.credit);
 
 export default function Footer() {
   return (
@@ -43,6 +46,17 @@ export default function Footer() {
             An independent guide to South African nightlife. Enjoy responsibly. Alcohol is not for persons under the
             age of 18.
           </p>
+          {credited.length > 0 && (
+            <p className="site-footer__credits">
+              Photography:{' '}
+              {credited.map((city, index) => (
+                <span key={city.slug}>
+                  {city.name} by <PhotoCredit credit={city.image.credit} />
+                  {index < credited.length - 1 ? '; ' : '.'}
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </div>
 

@@ -63,7 +63,17 @@
   filter: brightness(1.15);
 }
 
+/* Keeps the local name legible over a bright photograph. */
+.city-card__plate::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
 .city-card__local {
+  z-index: 1;
   position: absolute;
   inset: auto 1.25rem 1.1rem 1.25rem;
   font-family: var(--font-display);

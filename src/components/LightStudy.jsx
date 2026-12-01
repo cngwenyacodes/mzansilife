@@ -6,9 +6,11 @@
  * from a seed and a palette, so each city gets its own plate and it is the
  * same plate on every visit.
  *
- * Pass `image` to show a photograph instead.
+ * Pass `image` to show a photograph instead: either a path or URL, or an
+ * object { src, srcSet, position }. If the photograph fails to load, the
+ * generated study takes its place.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './LightStudy.css';
 
 const MAX_PIXEL_RATIO = 2;
@@ -121,13 +123,18 @@ export default function LightStudy({
   animated = false,
   image = null,
   alt = '',
+  priority = false,
   className = '',
 }) {
   const canvasRef = useRef(null);
+  const [failed, setFailed] = useState(false);
+
+  const photo = typeof image === 'string' ? { src: image } : image;
+  const showPhoto = Boolean(photo?.src) && !failed;
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (image || !canvas) return undefined;
+    if (showPhoto || !canvas) return undefined;
 
     const context = canvas.getContext('2d');
     const sprites = palette.lights.map((colour) => ({
@@ -198,7 +205,7 @@ export default function LightStudy({
       document.removeEventListener('visibilitychange', onVisibilityChange);
       reducedMotion.removeEventListener('change', onMotionChange);
     };
-  }, [palette, seed, count, horizon, animated, image]);
+  }, [palette, seed, count, horizon, animated, showPhoto]);
 
   const style = {
     '--sky-top': palette.sky[0],
@@ -208,9 +215,23 @@ export default function LightStudy({
   };
 
   return (
-    <div className={`light-study ${className}`.trim()} style={style} aria-hidden={image ? undefined : true}>
-      {image ? (
-        <img className="light-study__image" src={image} alt={alt} loading="lazy" decoding="async" />
+    <div
+      className={`light-study ${showPhoto ? 'light-study--photo' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+      style={style}
+      aria-hidden={showPhoto ? undefined : true}
+    >
+      {showPhoto ? (
+        <img
+          className="light-study__image"
+          src={photo.src}
+          srcSet={photo.srcSet}
+          alt={alt}
+          style={photo.position ? { objectPosition: photo.position } : undefined}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
       ) : (
         <canvas className="light-study__canvas" ref={canvasRef} />
       )}

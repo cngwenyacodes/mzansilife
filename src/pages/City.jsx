@@ -1,6 +1,7 @@
 import { Link } from '../router.jsx';
 import { nextCity } from '../data/cities.js';
 import LightStudy from '../components/LightStudy.jsx';
+import PhotoCredit from '../components/PhotoCredit.jsx';
 import './City.css';
 
 export default function City({ city }) {
@@ -17,11 +18,18 @@ export default function City({ city }) {
           count={60}
           horizon={0.5}
           image={city.image}
+          alt={city.image?.alt}
+          priority
           animated
         />
         <div className="city__hero-text">
           <h1 className="city__name">{city.name}</h1>
           <p className="city__tagline">{city.tagline}</p>
+          {city.image?.credit && (
+            <p className="city__credit">
+              Photo: <PhotoCredit credit={city.image.credit} />
+            </p>
+          )}
         </div>
       </header>
 
