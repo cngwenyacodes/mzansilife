@@ -49,10 +49,13 @@ public/
   06:00. The clock in the header and the brass hairline under it follow the
   scroll position, and the palette moves with it: aubergine dusk, black
   midnight, lilac dawn.
-- **Light studies stand in for photography.** `LightStudy` draws city lights
-  out of focus on a canvas, seeded per city, so every plate is distinct and
-  stable between visits. Only the hero and the city banners animate, and they
-  stop when off screen or when the reader prefers reduced motion.
+- **Photographs where there are some, light studies where there are not.**
+  Johannesburg, Soweto and Pretoria show photographs. Every other plate is a
+  `LightStudy`: city lights drawn out of focus on a canvas, seeded per city,
+  so each one is distinct and stable between visits. A light study also takes
+  over if a photograph fails to load. Only the hero and the city banners
+  animate, and they stop when off screen or when the reader prefers reduced
+  motion.
 - **Type.** Cardo for display, Jost for text, both from Google Fonts.
 
 ### Editing content
@@ -61,15 +64,34 @@ All copy lives in `src/data/`. To add a city, add an object to
 `src/data/cities.js`; it appears in the rail, the menu and the footer, and
 gets its own page at `/cities/<slug>`.
 
-### Adding photography
+### Photography
 
-Put an image in `public/images/` and set `image` on the city:
+A city's `image` in `src/data/cities.js` is either a path or an object:
 
 ```js
-image: '/images/johannesburg.jpg',
+image: {
+  src: '/images/johannesburg.jpg',
+  srcSet: '/images/johannesburg.jpg 1x, /images/johannesburg@2x.jpg 2x', // optional
+  position: '50% 60%', // optional: the part that survives cropping
+  alt: 'What the photograph shows',
+  credit: { author, source, url, license, licenseUrl },
+},
 ```
 
-The photograph replaces the generated plate wherever that city appears.
+The photograph is used on the city card, the city page and any feature panel
+for that city. Credits are shown on the city page and in the footer.
+
+The three photographs in use are loaded from their hosts, not stored in this
+repository:
+
+| City         | Photograph                             | Credit                                         |
+| ------------ | -------------------------------------- | ---------------------------------------------- |
+| Johannesburg | Sandton at night from the air          | Kelly, Pexels                                  |
+| Soweto       | The Orlando Towers at twilight         | Agnieszka Taggart, Pexels                      |
+| Pretoria     | The Union Buildings lit up at dusk     | Leo za1, Wikimedia Commons, CC BY-SA 3.0       |
+
+To host one yourself, save it to `public/images/` and point `src` at it. Keep
+the credit: the Pretoria photograph's licence requires attribution.
 
 ## A note on the copy
 
