@@ -1,0 +1,53 @@
+/*
+ * Design tokens.
+ * The palette follows the night itself: aubergine dusk, true-black midnight,
+ * a pale lilac dawn. Brass (Egoli, the city of gold) and jacaranda are the
+ * only accents.
+ */
+:root {
+  /* Night */
+  --aubergine: #170b1f;
+  --aubergine-soft: #23122e;
+  --midnight: #000000;
+
+  /* Dawn */
+  --dawn: #efe9f4;
+  --dawn-warm: #f7e2cf;
+
+  /* Text */
+  --moon: #f4eff8;
+  --moon-dim: rgba(244, 239, 248, 0.72);
+  --ink: #1d0f26;
+  --ink-dim: rgba(29, 15, 38, 0.74);
+
+  /* Accents */
+  --brass: #c9a66b;
+  --brass-deep: #7d5f2c;
+  --jacaranda: #a88be0;
+  --rule: rgba(201, 166, 107, 0.3);
+  --rule-ink: rgba(29, 15, 38, 0.18);
+
+  /* Type */
+  --font-display: 'Cardo', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-text: 'Jost', Futura, 'Century Gothic', 'Avenir Next', system-ui, sans-serif;
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.55rem, 1.3rem + 1.1vw, 2.1rem);
+  --step-3: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem);
+  --step-4: clamp(2.6rem, 1.6rem + 4.6vw, 5.25rem);
+  --step-5: clamp(3.5rem, 1rem + 10vw, 9rem);
+
+  --label-size: 0.75rem;
+  --label-tracking: 0.16em;
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --section-space: clamp(4.5rem, 10vw, 9rem);
+  --header-height: 4.25rem;
+  --measure: 60ch;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
