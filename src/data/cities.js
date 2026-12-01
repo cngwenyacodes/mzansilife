@@ -5,9 +5,30 @@
  * top and bottom of the night sky, `glow` is the haze on the horizon and
  * `lights` are the colours of the out-of-focus lights, as [r, g, b].
  *
- * To use a photograph instead, set `image` to a path under /public,
- * for example image: '/images/johannesburg.jpg'.
+ * A city with an `image` shows that photograph instead. `image` is either a
+ * path under /public, for example image: '/images/johannesburg.jpg', or an
+ * object:
+ *
+ *   image: {
+ *     src: '/images/johannesburg.jpg',
+ *     srcSet: '... 1x, ... 2x',      // optional, sharper on high-density screens
+ *     position: '50% 60%',           // optional, which part survives cropping
+ *     alt: 'What the photograph shows',
+ *     credit: { author, source, url, license, licenseUrl },
+ *   }
+ *
+ * Credits appear on the city page and in the footer.
  */
+
+const pexels = (id, width) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+
+const pexelsPhoto = (id) => ({
+  src: pexels(id, 1600),
+  srcSet: `${pexels(id, 1600)} 1x, ${pexels(id, 2880)} 2x`,
+});
+
+const commons = 'https://upload.wikimedia.org/wikipedia/commons';
 
 export const dusk = {
   sky: ['#3d1b3c', '#0f0614'],
@@ -29,7 +50,15 @@ export const cities = [
     province: 'Gauteng',
     tagline: 'The biggest night in the country.',
     seed: 1886,
-    image: null,
+    image: {
+      ...pexelsPhoto(33622141),
+      alt: 'Sandton at night from the air, with the lights of Johannesburg running to the horizon',
+      credit: {
+        author: 'Kelly',
+        source: 'Pexels',
+        url: 'https://www.pexels.com/photo/aerial-night-view-of-sandton-city-lights-in-gauteng-33622141/',
+      },
+    },
     palette: {
       sky: ['#2c1431', '#0c0510'],
       glow: 'rgba(232, 161, 58, 0.3)',
@@ -82,7 +111,16 @@ export const cities = [
     province: 'Gauteng',
     tagline: 'Where kwaito came from, and Sunday never ends.',
     seed: 1976,
-    image: null,
+    image: {
+      ...pexelsPhoto(38216260),
+      position: '50% 62%',
+      alt: 'The Orlando Towers at twilight from the air, with the lights of Soweto behind them',
+      credit: {
+        author: 'Agnieszka Taggart',
+        source: 'Pexels',
+        url: 'https://www.pexels.com/photo/aerial-view-of-orlando-towers-in-johannesburg-at-twilight-38216260/',
+      },
+    },
     palette: {
       sky: ['#3b1511', '#100506'],
       glow: 'rgba(226, 92, 43, 0.32)',
@@ -126,7 +164,18 @@ export const cities = [
     province: 'Gauteng',
     tagline: 'The capital, and the engine room of the sound.',
     seed: 1855,
-    image: null,
+    image: {
+      src: `${commons}/thumb/6/68/Pretoria_Union_Buildings-001.jpg/1920px-Pretoria_Union_Buildings-001.jpg`,
+      srcSet: `${commons}/thumb/6/68/Pretoria_Union_Buildings-001.jpg/1920px-Pretoria_Union_Buildings-001.jpg 1x, ${commons}/6/68/Pretoria_Union_Buildings-001.jpg 2x`,
+      alt: 'The Union Buildings in Pretoria lit up at dusk',
+      credit: {
+        author: 'Leo za1',
+        source: 'Wikimedia Commons',
+        url: 'https://commons.wikimedia.org/wiki/File:Pretoria_Union_Buildings-001.jpg',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+      },
+    },
     palette: {
       sky: ['#241742', '#080512'],
       glow: 'rgba(140, 110, 220, 0.3)',
