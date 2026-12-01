@@ -1,0 +1,71 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  text-align: center;
+}
+
+.hero__light {
+  position: absolute;
+  inset: 0;
+  animation: hero-light 2.2s ease both;
+}
+
+/* Fades the sky into the page below and keeps the text legible. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0 0;
+  background: linear-gradient(180deg, rgba(23, 11, 31, 0), rgba(23, 11, 31, 0.7) 60%, var(--aubergine));
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 68rem;
+  padding: calc(var(--header-height) + 2rem) var(--gutter) clamp(3rem, 9vh, 6rem);
+}
+
+.hero__title {
+  font-size: var(--step-5);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  animation: hero-rise 1.2s var(--ease-out) 0.25s both;
+}
+
+.hero__lede {
+  max-width: 36ch;
+  margin: clamp(1.25rem, 3vh, 2rem) auto 0;
+  color: var(--moon-dim);
+  font-size: var(--step-1);
+  font-weight: 300;
+  line-height: 1.45;
+  animation: hero-rise 1.2s var(--ease-out) 0.45s both;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  animation: hero-rise 1.2s var(--ease-out) 0.65s both;
+}
+
+@keyframes hero-light {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}

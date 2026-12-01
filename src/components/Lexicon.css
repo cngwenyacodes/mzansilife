@@ -1,0 +1,56 @@
+/* Dawn: the one light section, where the night ends. */
+.lexicon {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: var(--section-space) var(--gutter);
+  background: var(--dawn);
+  color: var(--ink);
+  scroll-margin-top: var(--header-height);
+}
+
+.lexicon__head .section-intro {
+  color: var(--ink-dim);
+}
+
+.lexicon__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  border-top: 1px solid var(--rule-ink);
+}
+
+.lexicon__entry {
+  padding: 1.4rem 0 1.5rem;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.lexicon__term {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.lexicon__meaning {
+  max-width: 40ch;
+  margin-top: 0.4rem;
+  color: var(--ink-dim);
+}
+
+.lexicon ::selection {
+  background: var(--ink);
+  color: var(--dawn);
+}
+
+@media (max-width: 900px) {
+  .lexicon {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .lexicon__list {
+    grid-template-columns: 1fr;
+  }
+}

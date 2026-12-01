@@ -1,0 +1,56 @@
+.diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.diptych__panel {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  min-height: min(92vh, 56rem);
+  text-align: center;
+}
+
+.diptych__light {
+  position: absolute;
+  inset: 0;
+}
+
+.diptych__panel::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+.diptych__text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  max-width: 30rem;
+  padding: 6rem var(--gutter) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.diptych__title {
+  font-size: var(--step-3);
+}
+
+.diptych__line {
+  color: var(--moon-dim);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .diptych {
+    grid-template-columns: 1fr;
+  }
+
+  .diptych__panel {
+    min-height: 78vh;
+  }
+}
